@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Files copied off a CyberBrick core while testing
+rc_config
+*.mpy
