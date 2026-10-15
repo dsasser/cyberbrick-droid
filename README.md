@@ -88,7 +88,8 @@ droid/
 - [ ] Confirm the servo-port pin order on the receiver shield silkscreen and
       update [03-pinouts.md](docs/03-pinouts.md).
 - [ ] Add sourcing links for the MY-H1650 module.
-- [ ] Confirm redistribution rights for the files in `sounds/` before publishing.
+- [ ] Remove `sounds/` from the repo and its history before making it public.
+      The files are for personal use only and aren't licensed for redistribution.
 - [ ] Choose a license.
 - [ ] Optional: stop the sound playing once each time the CyberBrick boots.
 
