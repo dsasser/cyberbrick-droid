@@ -4,41 +4,42 @@ Add sound to a Bambu Lab **CyberBrick** droid. A button on the CyberBrick
 remote triggers a cheap **MY-H1650 V6.4** sound module, the kind with a light
 sensor, coin cells and a small speaker.
 
-You need a three-wire cable with a resistor and a diode in it, one pull-up
-resistor on the sound board, and a short Python snippet pasted into the
-CyberBrick app's Code block. The CyberBrick firmware stays stock, and the
-sound board runs off the droid's battery instead of its coin cells.
+You need a three-wire cable with an NPN transistor, a resistor and a diode in
+it, one pull-up resistor on the sound board, and a short Python snippet pasted
+into the CyberBrick app's Code block. The CyberBrick firmware stays stock, and
+the sound board runs off the droid's battery instead of its coin cells.
 
-> **Status:** The trigger worked reliably on the bench (2026-10-13). After the
-> install and photoresistor removal it stopped, because SIG lost its pull-up.
-> The pull-up value and the power mod are next and **not yet tested**.
+> **Status (2026-10-16):** Power mod and 1 kΩ pull-up are built and measured.
+> Driving SIG straight from S3 is unreliable (plays every other time), because
+> the receiver shield has a ~1 kΩ resistor in each servo signal line. The fix,
+> an **NPN transistor**, is designed but **not yet tested**.
 
 ---
 
 ## How It Works
 
 The H1650 is normally triggered by its light sensor. Shade the sensor, uncover
-it, and the board plays a sound. The sensor's signal comes out on the board's
-optional 3-pin connector.
+it, and the board plays a sound. The sensor's signal (SIG) comes out on the
+board's optional 3-pin connector.
 
-The CyberBrick fakes that shade-and-uncover. A receiver-shield servo port (S3)
-pulls the sensor line to GND for 200 ms, then lets go. The sound board's own
-pull-up brings the line back high, and it plays.
+The CyberBrick fakes that shade-and-uncover. A Code block sets receiver-shield
+servo port S3 high for 200 ms, which switches on an NPN transistor that pulls
+SIG to GND ("dark"). S3 then goes low, the transistor lets go, a 1 kΩ pull-up
+on the sound board brings SIG back high ("light"), and it plays.
 
 ```
-CyberBrick remote          CyberBrick receiver                   MY-H1650 sound board
+CyberBrick remote          CyberBrick receiver (S3)                MY-H1650 sound board
   Button1  ── ESP-NOW ──▶  Code block runs
-                           S3 signal (GPIO 1) ──[1 kΩ]────────▶ SIG (header)
-                           S3 GND ─────────────────────────────▶ GND (header middle pin)
-                           S3 V+ (5 V) ──►|── 1N4007 ──────────▶ battery + clip (~4.2 V)
-                                                                 VCC (header): not connected
+                           Signal (GPIO 1) ──[1 kΩ]── NPN base
+                           GND ──────────────────────┬ NPN emitter
+                                                     └──────────▶ GND (header middle pin)
+                                                      NPN collector ─▶ SIG (header)
+                           V+ (5 V) ──►|── 1N4007 ──────────────▶ battery + clip (~4.2–4.6 V)
+                                                                  1 kΩ pull-up: VCC ↔ SIG
 ```
 
-A pull-up resistor from VCC to SIG replaces the removed photoresistor.
-
-The details are in [docs/01-overview.md](docs/01-overview.md). In short, the
-ESP32 can't simply drive the line high: the sound chip runs at about 4 V, and
-3.3 V is too close to its threshold.
+The details, including why the transistor is needed, are in
+[docs/01-overview.md](docs/01-overview.md).
 
 ---
 
@@ -46,7 +47,7 @@ ESP32 can't simply drive the line high: the sound chip runs at about 4 V, and
 
 1. Get the parts in the [Bill of Materials](docs/02-bom.md).
 2. Identify the pins on your sound board: see [Pinouts & Connectors](docs/03-pinouts.md).
-3. Make the [Dupont → JST SH 1.0 cable](docs/04-cable.md) with the inline 1 kΩ resistor and the power lead.
+3. Make the [Dupont → JST SH 1.0 cable](docs/04-cable.md) with the transistor and the power lead.
 4. Do the power mod and the photoresistor swap, then wire it up: [Wiring & Board Mods](docs/05-wiring.md).
 5. Paste [`firmware/trigger_sound.py`](firmware/trigger_sound.py) into a Code block
    and map a remote button to it: [Software Setup](docs/06-software.md).
@@ -64,7 +65,7 @@ droid/
 │   ├── 02-bom.md               Parts, tools, sourcing
 │   ├── 03-pinouts.md           CyberBrick shield + H1650 pinouts, connector types
 │   ├── 04-cable.md             Building the Dupont → JST SH 1.0 cable
-│   ├── 05-wiring.md            Wiring and the photoresistor mod
+│   ├── 05-wiring.md            Wiring, power mod, photoresistor mod
 │   ├── 06-software.md          CyberBrick app Code block, testing over the REPL
 │   ├── 07-troubleshooting.md   Symptoms, causes, and what we learned debugging
 │   └── images/                 Board photos
@@ -80,11 +81,10 @@ droid/
 
 ## Known Gaps / TODO
 
-- [x] Remove the photoresistor (done; it was SIG's pull-up, so the trigger stopped).
-- [ ] Measure and choose the SIG pull-up value
-      ([05-wiring.md](docs/05-wiring.md#photoresistor-mod)).
-- [ ] Build and test the [power mod](docs/05-wiring.md#power-mod); measure the
-      servo-port V+ and the sound board supply.
+- [x] Remove the photoresistor and fit a 1 kΩ pull-up on its pads (SIG rests at 3.9 V).
+- [x] Power mod: S3 V+ → 1N4007 → battery + clip (4.5–4.6 V idle).
+- [ ] **Fit the NPN transistor and test it** ([05-wiring.md](docs/05-wiring.md#npn-transistor)).
+      The Code block and test scripts were changed to match; also untested.
 - [ ] Confirm the servo-port pin order on the receiver shield silkscreen and
       update [03-pinouts.md](docs/03-pinouts.md).
 - [ ] Add sourcing links for the MY-H1650 module.

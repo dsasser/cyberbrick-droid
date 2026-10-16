@@ -12,8 +12,9 @@ shield and remote. Prices are rough estimates as of October 2026.
 | U1 | MY-H1650 V6.4 sound module | MY1650A-16S chip, light-sensor trigger, USB-C, coin cells, speaker | TODO: add link | ~$5–10 | 1 |
 | — | CyberBrick core + Remote Control Receiver Shield (X11) | Already in the droid | [Bambu Lab store](https://eu.store.bambulab.com/nl/products/remote-control-receiver-shield-1pcs) | — | 1 |
 | — | CyberBrick remote (transmitter) | Already in the droid | Bambu Lab store | — | 1 |
-| R1 | Resistor, **1 kΩ** | 1/4 W through-hole (or 1/8 W), goes inline in the signal wire | Any | <$0.10 | 1 |
-| R2 | Resistor, SIG pull-up, **value TBD** | Replaces the photoresistor. Measure to choose; start with 4.7 kΩ, 2.2 kΩ, 1 kΩ | Any | <$0.10 | 1 |
+| Q1 | **NPN transistor**, TO-92 | 2N3904, 2N2222, BC547, S8050 or similar small-signal NPN. Pulls SIG to GND. **Untested in this build** | Any | <$0.20 | 1 |
+| R1 | Resistor, **1 kΩ** | 1/4 W through-hole (or 1/8 W). Base resistor for Q1, inline in the signal wire | Any | <$0.10 | 1 |
+| R2 | Resistor, **1 kΩ**, SIG pull-up | Replaces the photoresistor, on its pads. Gives SIG 3.9 V at rest | Any | <$0.10 | 1 |
 | D1 | Diode, **1N4001–1N4007** | Rectifier, 1 A. In series with the power lead: 5 V → ~4.2 V | Any | <$0.10 | 1 |
 | C1 | Capacitor, **470 µF, ≥10 V** electrolytic | Across the sound board's power, smooths dips when servos draw current | Any | <$0.50 | 1 |
 
@@ -49,17 +50,8 @@ sound board's 3-pin header (JST SH, 1.0 mm). See [04-cable.md](04-cable.md).
 | Tool | Used for |
 |------|----------|
 | Multimeter (DC volts) | Identifying the sound-board pins, checking the cable |
-| Soldering iron + solder | Inline resistor; photoresistor removal |
+| Soldering iron + solder | Transistor, inline resistor and diode; photoresistor swap |
 | Dupont crimper (e.g. SN-28B / PA-09) | Dupont terminals. Not needed with the jumper alternative |
 | Flush cutters | Clipping the photoresistor leg, trimming wires |
 | Heat gun or lighter | Heat-shrink |
-| USB-C data cable | Testing the CyberBrick over the REPL |
-
----
-
-## Optional
-
-| Component | Why |
-|-----------|-----|
-| NPN transistor (2N3904 / 2N2222 / BC547) + 1 kΩ base resistor | Fully isolated pull-down instead of open-drain. See [05-wiring.md](05-wiring.md#alternative-npn-pull-down) |
-| 100–220 Ω resistor | Replaces R1 if the pull-up has to be strong (~1 kΩ). See [05-wiring.md](05-wiring.md#photoresistor-mod) |
+| USB-C data cable | Testing the CyberBrick over the REPL. A flaky cable or adapter shows up as a silent board or "No board found" |

@@ -1,8 +1,8 @@
 # 01 — Overview
 
 A CyberBrick remote button plays a sound on an MY-H1650 sound module. It works
-by imitating the module's light sensor: S3 pulls the sensor line low and then
-releases it.
+by imitating the module's light sensor: an NPN transistor, switched by S3,
+pulls the sensor line low and then releases it.
 
 ---
 
@@ -17,8 +17,8 @@ props. From the board in hand:
 | Storage | GigaDevice 64 Mbit SPI flash (markings partly hidden); holds the sounds (see `sounds/`) |
 | Power | Two coin-cell holders (likely in parallel, given ~4 V); measured **3.9–4.0 V** at the switch output. This build removes the cells and powers the board from the CyberBrick (see [05-wiring.md](05-wiring.md#power-mod)) |
 | Charging / data | USB-C |
-| Trigger inputs | On-board push-button; light sensor (photoresistor) on two edge pads; optional 3-pin header |
-| Play mode | DIP/slide switch on the board; set to **play once per trigger** here |
+| Trigger input | Light sensor (photoresistor) on two edge pads, also brought out on the optional 3-pin header |
+| Controls | On/off slide switch; slide toggle for playback mode (set to **play once per trigger** here); push-button for **volume** (not a trigger) |
 | Other | LED +/− pads on the back |
 | Connectors | Two 3-pin JST SH 1.0 mm headers on the component side |
 
@@ -51,32 +51,44 @@ confirm it:
 
 ---
 
-## Why Open-Drain Instead of Driving High
+## Why a Transistor
 
-The first attempt drove S3 high (3.3 V) through 1 kΩ to make the rising edge.
-SIG reached **3.16 V**, which fired once and then stopped working.
+Three approaches were tried, in this order.
 
-The sound chip runs from the ~4 V battery. CMOS inputs typically read "high"
-at about 70–80 % of supply, roughly **2.8–3.2 V** here, so 3.16 V is marginal.
+**1. Drive SIG high from S3.** S3 at 3.3 V through 1 kΩ only got SIG to
+**3.16 V**. The sound chip runs at ~4 V, and CMOS inputs typically read "high"
+at about 70–80 % of supply (2.8–3.2 V here), so that's marginal. It fired once,
+then stopped.
 
-The working approach uses the ESP32 pin in **open-drain** mode:
+**2. Open-drain: S3 pulls SIG low, then lets go.** The board's own pull-up
+supplies the "high," so the ESP32 never has to. This seemed to work on the
+bench (3 of 3, then the remote button), but only while the photoresistor was
+still fitted. After it was replaced with a fixed 1 kΩ pull-up, 10 fires gave a
+strict every-other pattern: 1, 3, 5, 7 and 9 played.
 
-1. Pull SIG to GND for 200 ms. The board sees "dark."
-2. Release the pin. The pull-up on SIG raises it to its full level.
-   The board sees "light" and plays.
+Measuring with S3 held low found why:
 
-The ESP32 never has to supply the "high." Releasing the pin is the same as
-unplugging the wire, and unplugging the wire was what first showed this works.
+| Point (S3 held low) | Voltage |
+|---------------------|---------|
+| SIG, with 1 kΩ in the cable | 2.6 V |
+| SIG, with ~200 Ω in the cable | 2.1 V |
+| S3 signal pin at the shield header | 1.8 V |
 
-**The pull-up is essential.** On a stock board the photoresistor is SIG's
-pull-up (in light). Remove it without fitting a fixed resistor in its place,
-and SIG sits at 0 V forever: releasing the pin changes nothing, so the board
-never plays. See [05-wiring.md](05-wiring.md#photoresistor-mod).
+The ESP32 drives its pin to 0 V, yet the header pin stays at 1.8 V. **The
+receiver shield has a resistor of roughly 1 kΩ between the chip and each servo
+signal pin** (estimated from these readings; not confirmed on the PCB). It
+stops S3 pulling SIG below ~2 V, which is in the chip's grey zone. A jumper
+from SIG to GND, which takes SIG to ~0 V, played 5 of 5.
 
-**Voltage safety.** A released ESP32 pin with SIG above 3.3 V conducts a
-little current through the pin's internal protection diode. The 1 kΩ series
-resistor limits that current. With a pull-up chosen so SIG rests around
-3.4–3.6 V, it's negligible.
+**3. NPN transistor (current design, untested).** S3 only switches the
+transistor on, which takes ~1 mA, so the shield's resistor barely matters. The
+transistor connects SIG to GND as firmly as a jumper. The logic is inverted:
+S3 **high** pulls SIG low.
+
+**The pull-up is essential either way.** On a stock board the photoresistor is
+SIG's pull-up (in light). Remove it without fitting a fixed resistor in its
+place, and SIG sits at 0 V forever, so the board never plays. A 1 kΩ pull-up
+gives 3.9 V at rest with this board. See [05-wiring.md](05-wiring.md#photoresistor-mod).
 
 ---
 
@@ -87,8 +99,8 @@ resistor limits that current. With a pull-up chosen so SIG rests around
 | Use servo port **S3** (GPIO 1) | S1 drives the head servo. S2 (GPIO 2) is an ESP32-C3 boot strapping pin |
 | Power the sound board from **S3 V+ through a 1N4007**, coin cells removed | One battery for the whole droid. The diode drops 5 V to ~4.2 V (a full lithium cell's voltage, since the sound chip's maximum is unknown) and blocks back-feed |
 | **Don't** connect S3 V+ to the header's VCC pin, or keep the cells in | Feeding the header bypasses the board's switch; leaving cells in would fight the droid's supply |
-| A fixed **pull-up** replaces the photoresistor | The photoresistor was SIG's pull-up. Without one, SIG never rises and the trigger can't work |
-| **1 kΩ** in series | Limits current if the boards are powered differently or the pin is misconfigured |
-| **Open-drain**, no transistor | Fewer parts. An NPN pull-down also works if you prefer full isolation |
+| A fixed **1 kΩ pull-up** replaces the photoresistor | The photoresistor was SIG's pull-up. Without one, SIG never rises. 1 kΩ gives 3.9 V at rest; a weaker one loses too much to the board's ~6 kΩ pull-down |
+| **NPN transistor** pulls SIG low | The shield's built-in ~1 kΩ on S3 makes a direct pull too weak (~2 V). The transistor pulls to ~0 V and keeps the ESP32 pin off SIG entirely |
+| **1 kΩ** base resistor (in the cable) | Limits base current to ~1 mA, plenty to switch the transistor fully on |
 | Stock firmware + **Code block** | No custom firmware to maintain. The app's Code blocks run MicroPython on a button press |
 | Remove the photoresistor | Otherwise room light (or darkness inside the droid) decides whether the trigger works |

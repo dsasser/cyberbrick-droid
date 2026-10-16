@@ -17,7 +17,15 @@ You can test it first over USB with `tools/cb-repl.py`.
 5. Upload the config to the receiver and press the button.
 
 Menu names in the app may differ slightly. These steps were worked out from
-the uploaded config (`/rc_config` on the core).
+the uploaded config (`/rc_config` on the core). The app's **test** button
+for an event sends it through the firmware's simulation path, so it runs the
+Code block without the remote.
+
+> **The Code block changed for the NPN transistor, and the new version is
+> untested.** The transistor inverts the logic: S3 high pulls SIG low. The old
+> open-drain version (`Pin.OPEN_DRAIN`, pull low, then release) only suits a
+> direct connection to SIG, which turned out to be unreliable (see
+> [01-overview.md](01-overview.md#why-a-transistor)).
 
 ### How Code blocks run
 
@@ -50,9 +58,18 @@ the core into your computer with a USB-C data cable.
 
 ```bash
 python3 tools/cb-repl.py -f tools/tests/fire_once.py       # one trigger
-python3 tools/cb-repl.py -f tools/tests/fire_repeat.py 17  # three, 5 s apart
+python3 tools/cb-repl.py -f tools/tests/fire_repeat.py 95  # ten, 8 s apart
+python3 tools/cb-repl.py -f tools/tests/hold_low.py        # hold SIG low to measure
 python3 tools/cb-repl.py "print(1+1)"                      # one-off lines
 ```
+
+The test scripts use the NPN logic (S3 high = SIG low) and are untested with
+the transistor. `fire_repeat.py` blinks the core's LED blue three times to
+say "starting," then green on each fire, so you can tally which ones played.
+
+**If the board goes silent** (no output, not even the echo of your code) or
+reports `No board found`, suspect the USB cable or adapter before the core.
+A loose USB-C to USB-A adapter caused both during testing.
 
 **Restore the core afterwards:** testing pauses the stock program (remote,
 servos and motors stop responding). Reset with:

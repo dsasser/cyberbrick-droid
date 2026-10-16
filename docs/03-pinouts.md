@@ -78,6 +78,13 @@ S1–S4 were confirmed from the stock firmware (`/bbl/servos.py`:
 `SERVO_CHANNEL1 = 3` … `SERVO_CHANNEL4 = 0`). The other rows come from the
 [rotorman CyberBrick_ESPNOW wiki](https://github-wiki-see.page/m/rotorman/CyberBrick_ESPNOW/wiki/CyberBrick-Receiver-Shield-(X11)).
 
+> **Servo signal pins have a series resistor on the shield, ~1 kΩ.** With
+> GPIO 1 driven low and a 1 kΩ pull-up on the far end, the S3 header pin only
+> reached **1.8 V**. That's estimated from voltage readings, not confirmed on
+> the PCB. It's harmless for servos, which draw almost no signal current, but
+> it means a servo pin **can't pull a load firmly to GND**. Use a transistor
+> for anything that needs a solid low.
+
 ### Servo-port pin order
 
 Servo ports normally follow the hobby-servo layout:
