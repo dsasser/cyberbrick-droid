@@ -9,8 +9,10 @@ it, one pull-up resistor on the sound board, and a short Python snippet pasted
 into the CyberBrick app's Code block. The CyberBrick firmware stays stock, and
 the sound board runs off the droid's battery instead of its coin cells.
 
-> **Status (2026-10-18):** Working. Remote Button1 plays the sound through
-> the **NPN transistor** cable. Driving SIG straight from S3 was unreliable
+![The assembled droid with its CyberBrick remote](docs/images/droid-assembled.jpg)
+
+> **Status (2026-10-18):** Working, and tested end to end in the assembled
+> droid. Remote Button1 plays the sound through the **NPN transistor** cable. Driving SIG straight from S3 was unreliable
 > (played every other time), because the receiver shield has a ~1 kΩ resistor
 > in each servo signal line. `fire_repeat.py` played 10 of 10.
 
@@ -68,7 +70,7 @@ droid/
 │   ├── 05-wiring.md            Wiring, power mod, photoresistor mod
 │   ├── 06-software.md          CyberBrick app Code block, testing over the REPL
 │   ├── 07-troubleshooting.md   Symptoms, causes, and what we learned debugging
-│   └── images/                 Board photos
+│   └── images/                 Board and build photos
 ├── firmware/
 │   └── trigger_sound.py        Code block for the CyberBrick app
 ├── tools/
