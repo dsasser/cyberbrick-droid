@@ -15,7 +15,7 @@ props. From the board in hand:
 |---------|--------|
 | Sound chip | MY1650A-16S |
 | Storage | GigaDevice 64 Mbit SPI flash (markings partly hidden); holds the sounds (see `sounds/`) |
-| Power | Two coin-cell holders (likely in parallel, given ~4 V); measured **3.9–4.0 V** at the switch output. This build removes the cells and powers the board from the CyberBrick (see [05-wiring.md](05-wiring.md#power-mod)) |
+| Power | Two coin-cell holders (likely in parallel, given ~4 V); measured **3.9–4.0 V** at the switch output. This build removes the cells and powers the board from the CyberBrick (see [04-wiring.md](04-wiring.md#power-mod)) |
 | Charging / data | USB-C |
 | Trigger input | Light sensor (photoresistor) on two edge pads, also brought out on the optional 3-pin header |
 | Controls | On/off slide switch; slide toggle for playback mode (set to **play once per trigger** here); push-button for **volume** (not a trigger) |
@@ -88,7 +88,7 @@ S3 **high** pulls SIG low.
 **The pull-up is essential either way.** On a stock board the photoresistor is
 SIG's pull-up (in light). Remove it without fitting a fixed resistor in its
 place, and SIG sits at 0 V forever, so the board never plays. A 1 kΩ pull-up
-gives 3.9 V at rest with this board. See [05-wiring.md](05-wiring.md#photoresistor-mod).
+gives 3.9 V at rest with this board. See [04-wiring.md](04-wiring.md#photoresistor-mod).
 
 ---
 

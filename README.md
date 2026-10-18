@@ -49,11 +49,11 @@ The details, including why the transistor is needed, are in
 
 1. Get the parts in the [Bill of Materials](docs/02-bom.md).
 2. Identify the pins on your sound board: see [Pinouts & Connectors](docs/03-pinouts.md).
-3. Make the [Dupont → JST SH 1.0 cable](docs/04-cable.md) with the transistor and the power lead.
-4. Do the power mod and the photoresistor swap, then wire it up: [Wiring & Board Mods](docs/05-wiring.md).
-5. Paste [`firmware/trigger_sound.py`](firmware/trigger_sound.py) into a Code block
-   and map a remote button to it: [Software Setup](docs/06-software.md).
-6. If it doesn't play, see [Troubleshooting](docs/07-troubleshooting.md).
+3. Do the photoresistor and power mods, and build the cable with the transistor:
+   [Wiring, Board Mods & Cable](docs/04-wiring.md).
+4. Paste [`firmware/trigger_sound.py`](firmware/trigger_sound.py) into a Code block
+   and map a remote button to it: [Software Setup](docs/05-software.md).
+5. If it doesn't play, see [Troubleshooting](docs/06-troubleshooting.md).
 
 ---
 
@@ -66,10 +66,9 @@ droid/
 │   ├── 01-overview.md          How the trigger works, design decisions
 │   ├── 02-bom.md               Parts, tools, sourcing
 │   ├── 03-pinouts.md           CyberBrick shield + H1650 pinouts, connector types
-│   ├── 04-cable.md             Building the Dupont → JST SH 1.0 cable
-│   ├── 05-wiring.md            Wiring, power mod, photoresistor mod
-│   ├── 06-software.md          CyberBrick app Code block, testing over the REPL
-│   ├── 07-troubleshooting.md   Symptoms, causes, and what we learned debugging
+│   ├── 04-wiring.md            Wiring, board mods, building the cable
+│   ├── 05-software.md          CyberBrick app Code block, testing over the REPL
+│   ├── 06-troubleshooting.md   Symptoms, causes, and what we learned debugging
 │   └── images/                 Board and build photos
 ├── firmware/
 │   └── trigger_sound.py        Code block for the CyberBrick app
@@ -86,7 +85,7 @@ droid/
 - [x] Remove the photoresistor and fit a 1 kΩ pull-up on its pads (SIG rests at 3.9 V).
 - [x] Power mod: S3 V+ → 1N4007 → battery + clip (4.5–4.6 V idle).
 - [x] Fit the NPN transistor; `fire_once.py`, the app's test button and the
-      remote's Button1 all play ([05-wiring.md](docs/05-wiring.md#npn-transistor)).
+      remote's Button1 all play ([04-wiring.md](docs/04-wiring.md#npn-transistor)).
 - [x] `fire_repeat.py`: 10 of 10 played (2026-10-18).
 - [ ] Confirm the servo-port pin order on the receiver shield silkscreen and
       update [03-pinouts.md](docs/03-pinouts.md).

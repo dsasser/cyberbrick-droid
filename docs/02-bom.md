@@ -29,7 +29,7 @@ shield and remote. Prices are rough estimates as of October 2026.
 ## Cable Parts
 
 The cable runs from a receiver-shield servo port (Dupont, 2.54 mm) to the
-sound board's 3-pin header (JST SH, 1.0 mm). See [04-cable.md](04-cable.md).
+sound board's 3-pin header (JST SH, 1.0 mm). See [04-wiring.md](04-wiring.md).
 
 | Component | Spec | Sourcing | Est. Price | Qty |
 |-----------|------|----------|------------|-----|

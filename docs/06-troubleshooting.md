@@ -1,4 +1,4 @@
-# 07 — Troubleshooting
+# 06 — Troubleshooting
 
 Symptoms, causes and fixes, most of them found the hard way.
 
@@ -10,16 +10,16 @@ Symptoms, causes and fixes, most of them found the hard way.
 |---------|--------------|-----|
 | Nothing plays, even with a jumper SIG → GND and release | Sound board off or unpowered | Slide switch on. Measure the + clip to GND: ~4.5 V idle with the droid on (power mod). The board's push-button is volume, not a trigger |
 | Remote button does nothing, REPL test works | Button not mapped to the Code slot, config not uploaded, or the remote's button not closing | Re-check the mapping and upload; try the app's **test** button for the event |
-| **Plays every other time** (1, 3, 5…) | SIG isn't pulled low enough. The shield's ~1 kΩ on S3 stops a direct pull getting below ~2 V | Use the [NPN transistor](05-wiring.md#npn-transistor) |
+| **Plays every other time** (1, 3, 5…) | SIG isn't pulled low enough. The shield's ~1 kΩ on S3 stops a direct pull getting below ~2 V | Use the [NPN transistor](04-wiring.md#npn-transistor) |
 | S3 header pin reads ~1.8 V while the GPIO is driven low | The shield's built-in series resistor on servo signal pins | Expected. Don't drive loads directly from servo pins; use a transistor |
 | Worked once, then never again | Driving S3 **high** to make SIG rise. 3.3 V is marginal against the ~4 V chip | Let a pull-up make the "high"; only pull SIG low |
-| Works in daylight, not in the droid | Photoresistor still fitted; the dark pulls SIG low | Do the [photoresistor mod](05-wiring.md#photoresistor-mod) |
+| Works in daylight, not in the droid | Photoresistor still fitted; the dark pulls SIG low | Do the [photoresistor mod](04-wiring.md#photoresistor-mod) |
 | Works sometimes with the sensor taped | Tape lets light through | Better cover, or do the mod |
 | Pulling SIG low through 1 kΩ doesn't trigger | The photoresistor in light is only ~1 kΩ, so 1 kΩ to GND only reaches ~2 V | Pull low with the GPIO or a direct short, not a resistor to GND |
-| Stopped working after removing the photoresistor; only shorting SIG to VCC plays | The photoresistor was SIG's pull-up, so SIG now rests at ~0 V and never rises | Fit a 1 kΩ pull-up on the photoresistor's pads ([photoresistor mod](05-wiring.md#photoresistor-mod)) |
+| Stopped working after removing the photoresistor; only shorting SIG to VCC plays | The photoresistor was SIG's pull-up, so SIG now rests at ~0 V and never rises | Fit a 1 kΩ pull-up on the photoresistor's pads ([photoresistor mod](04-wiring.md#photoresistor-mod)) |
 | Results make no sense from one test to the next | Temporary connections (pressed-on or wrapped resistor legs, test clips) | Tack-solder test parts; wiggle the cable while checking continuity |
 | Plays repeatedly, or at random | S3 assigned as a servo in the app (50 Hz pulses) | Unassign PWM3 |
-| NPN fitted, SIG stuck low | Collector and emitter swapped, or S3 stuck high | Check the leg order ([NPN pinout](04-cable.md#npn-pinout)); reset the core |
+| NPN fitted, SIG stuck low | Collector and emitter swapped, or S3 stuck high | Check the leg order ([NPN pinout](04-wiring.md#npn-pinout)); reset the core |
 | NPN fitted, SIG never goes low | No base current: base resistor open, base/emitter swapped, or the Code block still uses open-drain | Check joints and leg order; use the NPN Code block |
 
 ## Power Mod

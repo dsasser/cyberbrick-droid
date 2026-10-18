@@ -1,4 +1,4 @@
-# 06 — Software Setup
+# 05 — Software Setup
 
 The trigger runs as a **Code block** in the CyberBrick app, on stock firmware.
 You can test it first over USB with `tools/cb-repl.py`.
