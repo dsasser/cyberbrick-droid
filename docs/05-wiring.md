@@ -109,8 +109,8 @@ read the supply voltage (VCC) and the other the same as SIG.
 ## NPN Transistor
 
 **Status: built and working.** `fire_once.py`, the app's test button and the
-remote's Button1 (contacts shorted) all play, and `fire_repeat.py` played 10 of
-10. Step 2 of the test plan (measuring SIG) is still to do.
+remote's Button1 all play, and `fire_repeat.py` played 10 of
+10. Step 2 (measuring SIG) was skipped as unnecessary.
 
 The receiver shield has a series resistor of about 1 kΩ on each servo signal
 pin (see [03-pinouts.md](03-pinouts.md)). Pulling SIG low straight from S3

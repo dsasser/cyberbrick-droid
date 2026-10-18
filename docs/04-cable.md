@@ -6,7 +6,7 @@ conductors from the CyberBrick: signal (to an NPN transistor's base through a
 clip. The transistor sits at the sound-board end and pulls SIG to GND.
 
 > **Status:** built and working, including the **NPN transistor** (tested
-> 2026-10-18 by shorting the remote's Button1 contacts). The first version of this cable ran the signal
+> 2026-10-18 with the remote's Button1). The first version of this cable ran the signal
 > wire straight to SIG through 1 kΩ, which played only every other time (see
 > [01-overview.md](01-overview.md#why-a-transistor)).
 

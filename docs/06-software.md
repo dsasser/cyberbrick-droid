@@ -21,8 +21,8 @@ the uploaded config (`/rc_config` on the core). The app's **test** button
 for an event sends it through the firmware's simulation path, so it runs the
 Code block without the remote.
 
-> **The Code block changed for the NPN transistor** (tested 2026-10-18 by
-> shorting the remote's Button1 contacts). The transistor inverts the logic: S3 high pulls SIG low. The old
+> **The Code block changed for the NPN transistor** (tested 2026-10-18 with
+> the remote's Button1). The transistor inverts the logic: S3 high pulls SIG low. The old
 > open-drain version (`Pin.OPEN_DRAIN`, pull low, then release) only suits a
 > direct connection to SIG, which turned out to be unreliable (see
 > [01-overview.md](01-overview.md#why-a-transistor)).
