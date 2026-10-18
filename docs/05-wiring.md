@@ -5,7 +5,7 @@ receiver-shield port **S3**:
 
 1. **Power mod:** remove the coin cells and power the board from the droid. *Built and measured.*
 2. **Photoresistor mod:** replace the photoresistor with a fixed 1 kΩ pull-up. *Built and measured.*
-3. **NPN transistor:** pulls SIG to GND when S3 goes high. ***Designed, not yet tested.***
+3. **NPN transistor:** pulls SIG to GND when S3 goes high. *Built and working.*
 
 ---
 
@@ -108,7 +108,8 @@ read the supply voltage (VCC) and the other the same as SIG.
 
 ## NPN Transistor
 
-**Status: designed, not yet tested.**
+**Status: built and working.** `fire_once.py`, the app's test button and the
+remote's Button1 (contacts shorted) all play. Steps 2 and 3 of the test plan are still to do.
 
 The receiver shield has a series resistor of about 1 kΩ on each servo signal
 pin (see [03-pinouts.md](03-pinouts.md)). Pulling SIG low straight from S3

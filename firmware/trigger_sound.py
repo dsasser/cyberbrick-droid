@@ -1,6 +1,6 @@
 # CyberBrick Code block: trigger the MY-H1650 sound module.
 #
-# UNTESTED: written for the NPN transistor wiring in docs/05-wiring.md.
+# Tested 2026-10-18 with the NPN transistor wiring in docs/05-wiring.md.
 #
 # Paste this into a Code block in the CyberBrick app and map a remote button's
 # "press down" event to it. S3 (GPIO 1) must be left unassigned in the app.

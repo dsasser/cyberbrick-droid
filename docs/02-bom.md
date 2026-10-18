@@ -12,7 +12,7 @@ shield and remote. Prices are rough estimates as of October 2026.
 | U1 | MY-H1650 V6.4 sound module | MY1650A-16S chip, light-sensor trigger, USB-C, coin cells, speaker | TODO: add link | ~$5–10 | 1 |
 | — | CyberBrick core + Remote Control Receiver Shield (X11) | Already in the droid | [Bambu Lab store](https://eu.store.bambulab.com/nl/products/remote-control-receiver-shield-1pcs) | — | 1 |
 | — | CyberBrick remote (transmitter) | Already in the droid | Bambu Lab store | — | 1 |
-| Q1 | **NPN transistor**, TO-92 | 2N3904, 2N2222, BC547, S8050 or similar small-signal NPN. Pulls SIG to GND. **Untested in this build** | Any | <$0.20 | 1 |
+| Q1 | **NPN transistor**, TO-92 | 2N3904, 2N2222, BC547, S8050 or similar small-signal NPN. Pulls SIG to GND. 2N3904 used in this build | Any | <$0.20 | 1 |
 | R1 | Resistor, **1 kΩ** | 1/4 W through-hole (or 1/8 W). Base resistor for Q1, inline in the signal wire | Any | <$0.10 | 1 |
 | R2 | Resistor, **1 kΩ**, SIG pull-up | Replaces the photoresistor, on its pads. Gives SIG 3.9 V at rest | Any | <$0.10 | 1 |
 | D1 | Diode, **1N4001–1N4007** | Rectifier, 1 A. In series with the power lead: 5 V → ~4.2 V | Any | <$0.10 | 1 |

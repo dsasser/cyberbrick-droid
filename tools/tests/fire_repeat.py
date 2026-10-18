@@ -1,5 +1,5 @@
 # Fire the sound 10 times, 8 s apart, to check it triggers reliably
-# (NPN wiring; untested). Three blue blinks on the core's LED mean "starting";
+# (NPN wiring). Three blue blinks on the core's LED mean "starting";
 # each green flash is one fire, so you can tally which ones played.
 # usage: python3 tools/cb-repl.py -f tools/tests/fire_repeat.py 95
 

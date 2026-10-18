@@ -21,8 +21,8 @@ the uploaded config (`/rc_config` on the core). The app's **test** button
 for an event sends it through the firmware's simulation path, so it runs the
 Code block without the remote.
 
-> **The Code block changed for the NPN transistor, and the new version is
-> untested.** The transistor inverts the logic: S3 high pulls SIG low. The old
+> **The Code block changed for the NPN transistor** (tested 2026-10-18 by
+> shorting the remote's Button1 contacts). The transistor inverts the logic: S3 high pulls SIG low. The old
 > open-drain version (`Pin.OPEN_DRAIN`, pull low, then release) only suits a
 > direct connection to SIG, which turned out to be unreliable (see
 > [01-overview.md](01-overview.md#why-a-transistor)).
@@ -63,8 +63,8 @@ python3 tools/cb-repl.py -f tools/tests/hold_low.py        # hold SIG low to mea
 python3 tools/cb-repl.py "print(1+1)"                      # one-off lines
 ```
 
-The test scripts use the NPN logic (S3 high = SIG low) and are untested with
-the transistor. `fire_repeat.py` blinks the core's LED blue three times to
+The test scripts use the NPN logic (S3 high = SIG low). Run
+`tools/cb-reset.py` afterwards to bring the remote back. `fire_repeat.py` blinks the core's LED blue three times to
 say "starting," then green on each fire, so you can tally which ones played.
 
 **If the board goes silent** (no output, not even the echo of your code) or
@@ -75,7 +75,7 @@ A loose USB-C to USB-A adapter caused both during testing.
 servos and motors stop responding). Reset with:
 
 ```bash
-python3 tools/cb-repl.py "import machine; machine.reset()"
+python3 tools/cb-reset.py
 ```
 
 or press the core's reset button, or replug it.

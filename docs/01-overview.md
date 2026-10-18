@@ -80,7 +80,7 @@ signal pin** (estimated from these readings; not confirmed on the PCB). It
 stops S3 pulling SIG below ~2 V, which is in the chip's grey zone. A jumper
 from SIG to GND, which takes SIG to ~0 V, played 5 of 5.
 
-**3. NPN transistor (current design, untested).** S3 only switches the
+**3. NPN transistor (current design, working).** S3 only switches the
 transistor on, which takes ~1 mA, so the shield's resistor barely matters. The
 transistor connects SIG to GND as firmly as a jumper. The logic is inverted:
 S3 **high** pulls SIG low.

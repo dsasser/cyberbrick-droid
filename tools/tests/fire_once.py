@@ -1,4 +1,4 @@
-# Fire the sound once from the REPL (NPN wiring; untested).
+# Fire the sound once from the REPL (NPN wiring).
 # usage: python3 tools/cb-repl.py -f tools/tests/fire_once.py
 
 from machine import Pin

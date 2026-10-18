@@ -9,10 +9,11 @@ it, one pull-up resistor on the sound board, and a short Python snippet pasted
 into the CyberBrick app's Code block. The CyberBrick firmware stays stock, and
 the sound board runs off the droid's battery instead of its coin cells.
 
-> **Status (2026-10-16):** Power mod and 1 kΩ pull-up are built and measured.
-> Driving SIG straight from S3 is unreliable (plays every other time), because
-> the receiver shield has a ~1 kΩ resistor in each servo signal line. The fix,
-> an **NPN transistor**, is designed but **not yet tested**.
+> **Status (2026-10-18):** Working. Shorting remote Button1's contacts plays
+> the sound through the **NPN transistor** cable (the switch itself is suspect). Driving SIG straight from S3 was unreliable
+> (played every other time), because the receiver shield has a ~1 kΩ resistor
+> in each servo signal line. Still to do: the 10-fire reliability run and a
+> SIG measurement with the transistor on.
 
 ---
 
@@ -83,8 +84,9 @@ droid/
 
 - [x] Remove the photoresistor and fit a 1 kΩ pull-up on its pads (SIG rests at 3.9 V).
 - [x] Power mod: S3 V+ → 1N4007 → battery + clip (4.5–4.6 V idle).
-- [ ] **Fit the NPN transistor and test it** ([05-wiring.md](docs/05-wiring.md#npn-transistor)).
-      The Code block and test scripts were changed to match; also untested.
+- [x] Fit the NPN transistor; `fire_once.py`, the app's test button and the
+      remote's Button1 (contacts shorted) all play ([05-wiring.md](docs/05-wiring.md#npn-transistor)).
+- [ ] Run `fire_repeat.py` (10 fires) and measure SIG with `hold_low.py`.
 - [ ] Confirm the servo-port pin order on the receiver shield silkscreen and
       update [03-pinouts.md](docs/03-pinouts.md).
 - [ ] Add sourcing links for the MY-H1650 module.

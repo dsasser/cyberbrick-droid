@@ -5,8 +5,8 @@ conductors from the CyberBrick: signal (to an NPN transistor's base through a
 1 kΩ resistor), GND, and power (through a diode) to the coin-cell holder's +
 clip. The transistor sits at the sound-board end and pulls SIG to GND.
 
-> **Status:** the power lead and GND are built and tested. The **NPN transistor
-> is designed but untested**. The first version of this cable ran the signal
+> **Status:** built and working, including the **NPN transistor** (tested
+> 2026-10-18 by shorting the remote's Button1 contacts). The first version of this cable ran the signal
 > wire straight to SIG through 1 kΩ, which played only every other time (see
 > [01-overview.md](01-overview.md#why-a-transistor)).
 
