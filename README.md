@@ -74,8 +74,9 @@ droid/
 │   └── trigger_sound.py        Code block for the CyberBrick app
 ├── tools/
 │   ├── cb-repl.py              Run Python on a CyberBrick core over USB
+│   ├── make_sounds.py          Synthesizes the droid sounds in sounds/
 │   └── tests/                  Bench-test scripts for cb-repl.py
-└── sounds/                     MP3s loaded on the sound module
+└── sounds/                     MP3s loaded on the sound module (generated)
 ```
 
 ---
@@ -90,10 +91,26 @@ droid/
 - [ ] Confirm the servo-port pin order on the receiver shield silkscreen and
       update [03-pinouts.md](docs/03-pinouts.md).
 - [ ] Add sourcing links for the MY-H1650 module.
-- [ ] Remove `sounds/` from the repo and its history before making it public.
-      The files are for personal use only and aren't licensed for redistribution.
+- [x] Replace the licensed sounds with original ones made by
+      [`tools/make_sounds.py`](tools/make_sounds.py).
+- [x] Purge the old sound files from git history.
 - [ ] Choose a license.
 - [ ] Optional: stop the sound playing once each time the CyberBrick boots.
+
+---
+
+## Sounds
+
+The droid chatter in `sounds/` is synthesized from scratch by
+[`tools/make_sounds.py`](tools/make_sounds.py): short tones with fast pitch
+slides, grouped into "words". Each slot has a mood preset (acknowledged,
+excited, worried, shout, screaming, or general chatter) that sets its pitch
+range, speed and slide direction. To regenerate or tweak them:
+
+```bash
+pip install numpy lameenc
+python tools/make_sounds.py --wav   # --wav also writes previews
+```
 
 ---
 

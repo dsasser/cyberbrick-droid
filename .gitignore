@@ -8,3 +8,6 @@ __pycache__/
 # Files copied off a CyberBrick core while testing
 rc_config
 *.mpy
+
+# Previews from tools/make_sounds.py --wav
+sounds/*.wav
