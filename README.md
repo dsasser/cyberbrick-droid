@@ -94,7 +94,7 @@ droid/
 - [x] Replace the licensed sounds with original ones made by
       [`tools/make_sounds.py`](tools/make_sounds.py).
 - [x] Purge the old sound files from git history.
-- [ ] Choose a license.
+- [x] Choose a license.
 - [ ] Optional: stop the sound playing once each time the CyberBrick boots.
 
 ---
